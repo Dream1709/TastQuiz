@@ -1,5 +1,5 @@
 public class bmi {
-    double calculatebmi(double w, double h) {
+    String calculatebmi(double w, double h) {
         if (w < 20.0 && w > 300.0) {
             throw new IllegalArgumentException("Weight must be between 20.0 and 300.0");
         }
@@ -8,6 +8,14 @@ public class bmi {
         }
         double hMeter = h / 100.0;
         double bmi = w / (hMeter * hMeter);
-        return Math.round(bmi * 10.0) / 10.0;
+        if (bmi < 18.5) {
+            return "Underweight";
+        } else if (bmi < 22.9) {
+            return "Normal";
+        } else if (bmi < 24.9) {
+            return "Overweight";
+        } else {
+            return "Obes";
+        }
     }
 }
